@@ -62,5 +62,31 @@ def ensure_tool_paths() -> None:
         if s not in current_dirs and candidate.is_dir():
             additions.append(s)
 
-    if additions:
-        os.environ["PATH"] = os.pathsep.join([*additions, current])
+    # Appended, not prepended, so a node already on PATH keeps precedence.
+    appended = [
+        s for s in map(str, _nvm_bin_dirs()) if s not in current_dirs
+    ]
+
+    if additions or appended:
+        os.environ["PATH"] = os.pathsep.join(
+            [*additions, current, *appended]
+        )
+
+
+def _nvm_bin_dirs() -> list[Path]:
+    """Return nvm's per-version bin dirs, newest first.
+
+    nvm only edits PATH in interactive shells, so GUI apps never see
+    npm-global tools such as ``claude`` installed under it.
+    """
+    if sys.platform == "win32":
+        return []
+    root = Path(os.environ.get("NVM_DIR") or Path.home() / ".nvm") / "versions" / "node"
+
+    def version(p: Path) -> tuple[int, ...]:
+        try:
+            return tuple(int(x) for x in p.parent.name.lstrip("v").split("."))
+        except ValueError:
+            return ()
+
+    return sorted((p for p in root.glob("*/bin") if p.is_dir()), key=version, reverse=True)
