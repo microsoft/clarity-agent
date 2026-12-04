@@ -297,6 +297,11 @@ def _build_tauri(source_dir: Path, *, release: bool = False) -> StepResult:
     # (which opens windows and can hang in headless environments).
     os.environ.setdefault("CI", "true")
 
+    # linuxdeploy bundles an old strip that rejects .relr.dyn sections in
+    # libraries from newer distros (Ubuntu 24.04+), failing the AppImage.
+    if sys.platform.startswith("linux"):
+        os.environ.setdefault("NO_STRIP", "true")
+
     cmd = ["npx", "--prefix", str(source_dir / "web"), "tauri", "build"]
     if not release:
         cmd.append("--debug")
@@ -309,6 +314,11 @@ def _build_tauri(source_dir: Path, *, release: bool = False) -> StepResult:
     # the full target list from tauri.conf.json (currently ["dmg", "app"]).
     if _in_ci and sys.platform == "darwin" and not release:
         cmd.extend(["--bundles", "app"])
+
+    # _auto_install prefers the .deb, so skip the AppImage where dpkg exists:
+    # linuxdeploy aborts when any PATH entry is unreadable (e.g. EDR agents).
+    if sys.platform.startswith("linux") and not release and shutil.which("dpkg"):
+        cmd.extend(["--bundles", "deb"])
 
     # Ensure the Tauri build targets the same architecture as the Rust
     # toolchain.  Without this, ARM64 Windows with an x86_64 Rust
