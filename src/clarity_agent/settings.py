@@ -43,6 +43,9 @@ _SECRET_KEYS: dict[str, str] = {
     "azure_endpoint": "AZURE_AI_ENDPOINT",
     "github_token": "GITHUB_TOKEN",
     "gemini_api_key": "GEMINI_API_KEY",
+    "anthropic_base_url": "ANTHROPIC_BASE_URL",
+    "openai_base_url": "OPENAI_BASE_URL",
+    "gemini_base_url": "GOOGLE_GEMINI_BASE_URL",
 }
 
 # Combined lookup for get()/set().
@@ -101,6 +104,10 @@ class Settings:
     azure_endpoint: str | None = None
     github_token: str | None = None
     gemini_api_key: str | None = None
+    # Endpoint overrides; the provider SDKs read these env vars directly.
+    anthropic_base_url: str | None = None
+    openai_base_url: str | None = None
+    gemini_base_url: str | None = None
 
     # -- Per-provider auth mode memory --
     # Remembers the last-used auth mode for each provider so that

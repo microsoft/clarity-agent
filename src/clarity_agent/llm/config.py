@@ -79,6 +79,11 @@ _PROVIDERS: dict[str, dict[str, Any]] = {
                      "secret": True,
                      "help": "Starts with sk-ant-. Found under API Keys "
                              "in the Anthropic Console."},
+                    {"key": "ANTHROPIC_BASE_URL", "label": "Base URL",
+                     "secret": False, "optional": True,
+                     "placeholder": "https://api.anthropic.com",
+                     "help": "Override for a proxy or compatible endpoint. "
+                             "Leave blank for the default."},
                 ],
             },
             {
@@ -123,6 +128,11 @@ _PROVIDERS: dict[str, dict[str, Any]] = {
                      "secret": True,
                      "help": "Starts with sk-. Found under API Keys "
                              "in the OpenAI dashboard."},
+                    {"key": "OPENAI_BASE_URL", "label": "Base URL",
+                     "secret": False, "optional": True,
+                     "placeholder": "https://api.openai.com/v1",
+                     "help": "Override for a proxy or compatible endpoint. "
+                             "Leave blank for the default."},
                 ],
             },
         ],
@@ -286,6 +296,11 @@ _PROVIDERS: dict[str, dict[str, Any]] = {
                     {"key": "GEMINI_API_KEY", "label": "API Key",
                      "secret": True,
                      "help": "From Google AI Studio (aistudio.google.com/apikey)."},
+                    {"key": "GOOGLE_GEMINI_BASE_URL", "label": "Base URL",
+                     "secret": False, "optional": True,
+                     "placeholder": "https://generativelanguage.googleapis.com",
+                     "help": "Override for a proxy or compatible endpoint. "
+                             "Leave blank for the default."},
                 ],
             },
         ],
